@@ -1,4 +1,4 @@
-name: Build Application
+name: Build and Push
 
 on:
   push:
@@ -9,10 +9,24 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      packages: write
+
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build Docker image
+      - name: Login GHCR
         run: |
-          docker build -t flask-app:v1 ./app
+          echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io \
+            -u "${{ secrets.GHCR_USER }}" \
+            --password-stdin
+
+      - name: Build Image
+        run: |
+          docker build -t ghcr.io/jihenebenamira-cpu/flask-app:latest ./app
+
+      - name: Push Image
+        run: |
+          docker push ghcr.io/jihenebenamira-cpu/flask-app:latest
