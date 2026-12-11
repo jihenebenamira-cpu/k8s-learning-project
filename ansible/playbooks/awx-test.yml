@@ -1,0 +1,10 @@
+---
+- name: Test AWX execution
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Verify AWX execution
+      ansible.builtin.debug:
+        msg: "AWX and Ansible integration successful!"
