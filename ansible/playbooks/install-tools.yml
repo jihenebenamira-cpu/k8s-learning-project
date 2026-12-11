@@ -1,0 +1,9 @@
+---
+- hosts: localhost
+  connection: local
+
+  tasks:
+
+    - name: Display message
+      debug:
+        msg: "AWX Job executed successfully"
