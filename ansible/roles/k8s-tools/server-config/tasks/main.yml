@@ -1,0 +1,24 @@
+---
+- name: Install infrastructure tools
+  ansible.builtin.apt:
+    name:
+      - git
+      - curl
+      - vim
+    state: present
+    update_cache: true
+
+- name: Create application directory
+  ansible.builtin.file:
+    path: /opt/myapp
+    state: directory
+    mode: "0755"
+
+- name: Verify Git installation
+  ansible.builtin.command: git --version
+  register: git_version
+  changed_when: false
+
+- name: Display Git version
+  ansible.builtin.debug:
+    var: git_version.stdout
